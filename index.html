@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إهداء إلى ملاك المغربي</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&family=Amiri:ital,wght@1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            overflow-x: hidden;
+        }
+        .verse {
+            font-family: 'Amiri', serif;
+        }
+        .heart-beat {
+            animation: beat 1.5s infinite;
+        }
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        .float-anim {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .bg-glass {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-rose-100 via-purple-100 to-indigo-100 min-h-screen flex items-center justify-center p-4">
+
+    <!-- Main Container -->
+    <div class="relative w-full max-w-md">
+        
+        <!-- Decorative Background Elements -->
+        <div class="absolute -top-10 -left-10 w-32 h-32 bg-pink-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob"></div>
+        <div class="absolute -bottom-10 -right-10 w-32 h-32 bg-purple-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-2000"></div>
+
+        <!-- Card Content -->
+        <div class="bg-glass rounded-3xl shadow-2xl p-8 text-center relative z-10 transition-all duration-500 hover:shadow-rose-200/50">
+            
+            <!-- Icon/Image Placeholder -->
+            <div class="mb-6 inline-block relative">
+                <div class="absolute inset-0 bg-rose-200 rounded-full blur opacity-50"></div>
+                <div class="relative bg-white p-4 rounded-full shadow-md float-anim">
+                    <i class="fas fa-crown text-4xl text-rose-500"></i>
+                </div>
+            </div>
+
+            <!-- Name -->
+            <h1 class="text-3xl font-bold text-gray-800 mb-2">ملاك المغربي</h1>
+            <p class="text-rose-500 text-sm font-semibold tracking-wide mb-6">الزميلة الأغلى</p>
+
+            <!-- Poetry/Ghazal Section -->
+            <div class="space-y-4 mb-8">
+                <p class="text-gray-700 leading-relaxed verse text-lg">
+                    "يا من اسمكِ يختصر كل معاني الجمال، <br>
+                    سبحان من صاغكِ ملاكاً يمشي بيننا في الجامعة."
+                </p>
+                
+                <div class="h-px w-1/2 bg-gradient-to-r from-transparent via-rose-300 to-transparent mx-auto my-4"></div>
+
+                <p class="text-gray-600 text-sm">
+                    حضوركِ هادئ كنسمة مغربية، وذكاؤكِ يضيء القاعات.<br>
+                    أنتِ لستِ مجرد زميلة، أنتِ إضافة راقية لأيامنا الدراسية.
+                </p>
+            </div>
+
+            <!-- Interactive Button -->
+            <button onclick="revealMessage()" id="revealBtn" class="group relative px-6 py-3 bg-gradient-to-r from-rose-400 to-purple-500 rounded-full text-white font-bold shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition duration-300 focus:outline-none">
+                <span class="flex items-center gap-2">
+                    اضغطي هنا لرسالة خاصة
+                    <i class="fas fa-heart text-xs group-hover:text-pink-200 transition"></i>
+                </span>
+            </button>
+
+            <!-- Hidden Message -->
+            <div id="hiddenMessage" class="hidden mt-6 bg-rose-50 p-4 rounded-xl border border-rose-100 transform transition-all duration-500">
+                <p class="text-gray-800 font-medium">
+                    "يقال أن لكل شخص من اسمه نصيب، <br>
+                    وأنتِ أخذتِ من الملائكة الرقة، ومن المغرب السحر والجمال." 🌹
+                </p>
+            </div>
+
+            <!-- Signature -->
+            <div class="mt-10 pt-4 border-t border-gray-200">
+                <p class="text-gray-400 text-xs font-light">
+                    إهداء خاص
+                </p>
+                <p class="text-gray-600 text-sm font-semibold mt-1">
+                    من إعداد: قيس جازي
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function revealMessage() {
+            const msg = document.getElementById('hiddenMessage');
+            const btn = document.getElementById('revealBtn');
+            
+            if (msg.classList.contains('hidden')) {
+                msg.classList.remove('hidden');
+                msg.classList.add('animate-fade-in-up');
+                btn.innerHTML = '<span class="flex items-center gap-2">شكراً لكونكِ أنتِ <i class="fas fa-check"></i></span>';
+                btn.classList.add('opacity-75', 'cursor-default');
+            }
+        }
+    </script>
+</body>
+</html>
+
